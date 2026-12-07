@@ -23,12 +23,14 @@ const es = {
   },
   hero: {
     badge: "Revolución en la Construcción",
-    titlePre: "De plano PDF a ",
+    titlePre: "De tu plano a ",
     titleHighlight: "obra ejecutada",
     titlePost: " en un clic.",
     subtitle:
-      "Sube tus planos y deja que nuestra IA genere el despiece, catálogo de conceptos presupuesto y calendario. Conecta con proveedores y paga a contratistas por avance real.",
-    uploadBtn: "Subir Plano PDF",
+      "Sube tus planos CAD, o simplemente una foto o dibujo a mano con una descripción, y deja que nuestra IA genere el despiece, catálogo de conceptos, presupuesto y calendario. Conecta con proveedores y paga a contratistas por avance real.",
+    uploadBtn: "Subir mi Plano",
+    formatsLabel: "Aceptamos:",
+    formats: ["Cualquier CAD de construcción (DWG, DXF, RVT, PDF…)", "Fotos con descripción", "Dibujos a mano"],
     exampleBtn: "Ver Ejemplo",
     freeNote: "Registro gratuito. Paga solo por documento generado.",
     card: {
@@ -50,7 +52,7 @@ const es = {
       {
         title: "Despiece Automático",
         description:
-          "Analizamos tus planos en PDF y generamos el listado detallado de materiales y componentes al instante.",
+          "Analizamos tus planos CAD, fotos o dibujos a mano y generamos el listado detallado de materiales y componentes al instante.",
       },
       {
         title: "Presupuesto y Conceptos",
@@ -90,7 +92,7 @@ const es = {
       {
         step: "01",
         title: "Sube tu Plano",
-        text: "Carga tu archivo PDF. Nuestra IA detecta muros, vanos, materiales y dimensiones automáticamente.",
+        text: "Carga cualquier archivo CAD, o una foto o dibujo a mano con su descripción. Nuestra IA detecta muros, vanos, materiales y dimensiones automáticamente.",
       },
       {
         step: "02",
@@ -172,9 +174,9 @@ const es = {
     switchLanguage: "Cambiar idioma",
   },
   seo: {
-    title: "WorkwayTech — De plano PDF a obra ejecutada con IA",
+    title: "WorkwayTech — De plano CAD, foto o dibujo a obra ejecutada con IA",
     description:
-      "Convierte tus planos PDF en despieces, presupuestos y calendarios de obra con IA. Conecta con proveedores y paga a contratistas por avance real.",
+      "Convierte tus planos CAD, fotos o dibujos a mano en despieces, presupuestos y calendarios de obra con IA. Conecta con proveedores y paga a contratistas por avance real.",
     ogLocale: "es_MX",
     ogImageAlt: "WorkwayTech — plataforma de construcción con IA",
   },
@@ -193,12 +195,14 @@ const en: Translation = {
   },
   hero: {
     badge: "Construction Revolution",
-    titlePre: "From PDF blueprint to ",
+    titlePre: "From your blueprint to ",
     titleHighlight: "executed project",
     titlePost: " in one click.",
     subtitle:
-      "Upload your blueprints and let our AI generate the material takeoff, bill of quantities, budget and schedule. Connect with suppliers and pay contractors for real progress.",
-    uploadBtn: "Upload PDF Blueprint",
+      "Upload your CAD blueprints, or just a photo or hand-drawn sketch with a description, and let our AI generate the material takeoff, bill of quantities, budget and schedule. Connect with suppliers and pay contractors for real progress.",
+    uploadBtn: "Upload my Blueprint",
+    formatsLabel: "We accept:",
+    formats: ["Any construction CAD (DWG, DXF, RVT, PDF…)", "Photos with a description", "Hand-drawn sketches"],
     exampleBtn: "See Example",
     freeNote: "Free sign up. Pay only per generated document.",
     card: {
@@ -220,7 +224,7 @@ const en: Translation = {
       {
         title: "Automatic Takeoff",
         description:
-          "We analyze your PDF blueprints and instantly generate a detailed list of materials and components.",
+          "We analyze your CAD blueprints, photos or hand-drawn sketches and instantly generate a detailed list of materials and components.",
       },
       {
         title: "Budget & Line Items",
@@ -260,7 +264,7 @@ const en: Translation = {
       {
         step: "01",
         title: "Upload your Blueprint",
-        text: "Upload your PDF file. Our AI automatically detects walls, openings, materials and dimensions.",
+        text: "Upload any CAD file, or a photo or hand-drawn sketch with a description. Our AI automatically detects walls, openings, materials and dimensions.",
       },
       {
         step: "02",
@@ -342,9 +346,9 @@ const en: Translation = {
     switchLanguage: "Change language",
   },
   seo: {
-    title: "WorkwayTech — From PDF blueprint to a built project with AI",
+    title: "WorkwayTech — From CAD, photo or sketch to a built project with AI",
     description:
-      "Turn your PDF blueprints into takeoffs, budgets and construction schedules with AI. Connect with suppliers and pay contractors for real progress.",
+      "Turn your CAD blueprints, photos or hand-drawn sketches into takeoffs, budgets and construction schedules with AI. Connect with suppliers and pay contractors for real progress.",
     ogLocale: "en_US",
     ogImageAlt: "WorkwayTech — AI construction platform",
   },

@@ -152,6 +152,14 @@ export default function App({ initialLang }: { initialLang?: Language } = {}) {
               <p className="text-base sm:text-xl text-slate-600 mb-8 sm:mb-10 leading-relaxed max-w-xl">
                 {t.hero.subtitle}
               </p>
+              <div className="flex flex-wrap items-center gap-2 mb-8 sm:mb-10 -mt-4 sm:-mt-6">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">{t.hero.formatsLabel}</span>
+                {t.hero.formats.map((f) => (
+                  <span key={f} className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700">
+                    {f}
+                  </span>
+                ))}
+              </div>
               <div className="flex flex-col sm:flex-row gap-4">
                 <button className="w-full sm:w-auto bg-slate-900 text-white px-10 py-4 sm:py-5 rounded-full font-bold text-lg hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 flex items-center justify-center gap-3 group">
                   <Upload className="w-5 h-5 text-amber-500" />
