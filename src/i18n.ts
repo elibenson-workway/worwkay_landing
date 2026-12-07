@@ -30,7 +30,7 @@ const es = {
       "Sube tus planos CAD, o simplemente una foto o dibujo a mano con una descripción, y deja que nuestra IA genere el despiece, catálogo de conceptos, presupuesto y calendario. Conecta con proveedores y paga a contratistas por avance real.",
     uploadBtn: "Subir mi Plano",
     formatsLabel: "Aceptamos:",
-    formats: ["Cualquier CAD de construcción (DWG, DXF, RVT, PDF…)", "Fotos con descripción", "Dibujos a mano"],
+    formats: ["Cualquier CAD de construcción (DWG, DXF, PDF…)", "Fotos con descripción", "Dibujos a mano"],
     exampleBtn: "Ver Ejemplo",
     freeNote: "Registro gratuito. Paga solo por documento generado.",
     card: {
@@ -202,7 +202,7 @@ const en: Translation = {
       "Upload your CAD blueprints, or just a photo or hand-drawn sketch with a description, and let our AI generate the material takeoff, bill of quantities, budget and schedule. Connect with suppliers and pay contractors for real progress.",
     uploadBtn: "Upload my Blueprint",
     formatsLabel: "We accept:",
-    formats: ["Any construction CAD (DWG, DXF, RVT, PDF…)", "Photos with a description", "Hand-drawn sketches"],
+    formats: ["Any construction CAD (DWG, DXF, PDF…)", "Photos with a description", "Hand-drawn sketches"],
     exampleBtn: "See Example",
     freeNote: "Free sign up. Pay only per generated document.",
     card: {
