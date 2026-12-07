@@ -27,7 +27,7 @@ const es = {
     titleHighlight: "obra ejecutada",
     titlePost: " en un clic.",
     subtitle:
-      "Sube tus planos CAD, o simplemente una foto o dibujo a mano con una descripción, y deja que nuestra IA genere el despiece, catálogo de conceptos, presupuesto y calendario. Conecta con proveedores y paga a contratistas por avance real.",
+      "Sube tus planos CAD, o simplemente una foto o dibujo a mano con una descripción, y deja que nuestra línea de procesamiento genere el despiece, catálogo de conceptos, presupuesto y calendario. Conecta con proveedores y paga a contratistas por avance real.",
     uploadBtn: "Subir mi Plano",
     formatsLabel: "Aceptamos:",
     formats: ["Cualquier CAD de construcción (DWG, DXF, PDF…)", "Fotos con descripción", "Dibujos a mano"],
@@ -92,7 +92,7 @@ const es = {
       {
         step: "01",
         title: "Sube tu Plano",
-        text: "Carga cualquier archivo CAD, o una foto o dibujo a mano con su descripción. Nuestra IA detecta muros, vanos, materiales y dimensiones automáticamente.",
+        text: "Carga cualquier archivo CAD, o una foto o dibujo a mano con su descripción. Nuestra línea de procesamiento detecta muros, vanos, materiales y dimensiones automáticamente.",
       },
       {
         step: "02",
@@ -156,7 +156,7 @@ const es = {
   },
   footer: {
     description:
-      "Plataforma integral para la gestión, presupuestación y ejecución de proyectos de construcción mediante IA.",
+      "Plataforma integral para la gestión, presupuestación y ejecución de proyectos de construcción mediante nuestra línea de procesamiento.",
     toolsHeading: "Herramientas",
     tools: [
       "Generador de Despiece",
@@ -174,11 +174,11 @@ const es = {
     switchLanguage: "Cambiar idioma",
   },
   seo: {
-    title: "WorkwayTech — De plano CAD, foto o dibujo a obra ejecutada con IA",
+    title: "WorkwayTech — De plano CAD, foto o dibujo a obra ejecutada con nuestra línea de procesamiento",
     description:
-      "Convierte tus planos CAD, fotos o dibujos a mano en despieces, presupuestos y calendarios de obra con IA. Conecta con proveedores y paga a contratistas por avance real.",
+      "Convierte tus planos CAD, fotos o dibujos a mano en despieces, presupuestos y calendarios de obra con nuestra línea de procesamiento. Conecta con proveedores y paga a contratistas por avance real.",
     ogLocale: "es_MX",
-    ogImageAlt: "WorkwayTech — plataforma de construcción con IA",
+    ogImageAlt: "WorkwayTech — plataforma de construcción con línea de procesamiento",
   },
 };
 
@@ -199,7 +199,7 @@ const en: Translation = {
     titleHighlight: "executed project",
     titlePost: " in one click.",
     subtitle:
-      "Upload your CAD blueprints, or just a photo or hand-drawn sketch with a description, and let our AI generate the material takeoff, bill of quantities, budget and schedule. Connect with suppliers and pay contractors for real progress.",
+      "Upload your CAD blueprints, or just a photo or hand-drawn sketch with a description, and let our processing pipeline generate the material takeoff, bill of quantities, budget and schedule. Connect with suppliers and pay contractors for real progress.",
     uploadBtn: "Upload my Blueprint",
     formatsLabel: "We accept:",
     formats: ["Any construction CAD (DWG, DXF, PDF…)", "Photos with a description", "Hand-drawn sketches"],
@@ -264,7 +264,7 @@ const en: Translation = {
       {
         step: "01",
         title: "Upload your Blueprint",
-        text: "Upload any CAD file, or a photo or hand-drawn sketch with a description. Our AI automatically detects walls, openings, materials and dimensions.",
+        text: "Upload any CAD file, or a photo or hand-drawn sketch with a description. Our processing pipeline automatically detects walls, openings, materials and dimensions.",
       },
       {
         step: "02",
@@ -328,7 +328,7 @@ const en: Translation = {
   },
   footer: {
     description:
-      "A comprehensive platform for managing, budgeting and executing construction projects with AI.",
+      "A comprehensive platform for managing, budgeting and executing construction projects with our processing pipeline.",
     toolsHeading: "Tools",
     tools: [
       "Takeoff Generator",
@@ -346,11 +346,11 @@ const en: Translation = {
     switchLanguage: "Change language",
   },
   seo: {
-    title: "WorkwayTech — From CAD, photo or sketch to a built project with AI",
+    title: "WorkwayTech — From CAD, photo or sketch to a built project with our processing pipeline",
     description:
-      "Turn your CAD blueprints, photos or hand-drawn sketches into takeoffs, budgets and construction schedules with AI. Connect with suppliers and pay contractors for real progress.",
+      "Turn your CAD blueprints, photos or hand-drawn sketches into takeoffs, budgets and construction schedules with our processing pipeline. Connect with suppliers and pay contractors for real progress.",
     ogLocale: "en_US",
-    ogImageAlt: "WorkwayTech — AI construction platform",
+    ogImageAlt: "WorkwayTech — construction platform with a processing pipeline",
   },
 };
 
