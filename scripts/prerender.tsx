@@ -9,6 +9,8 @@
  *
  *   dist/index.html      -> Spanish  (https://workwaytech.com/)
  *   dist/en/index.html   -> English  (https://workwaytech.com/en/)
+ *   plus the legal pages (terms, privacy, refunds) in both languages, e.g.
+ *   dist/terminos/index.html and dist/en/terms/index.html.
  *
  * Run after `vite build` (see the "build" script in package.json). The client
  * bundle hydrates this markup; language is derived from the URL path so the
@@ -21,20 +23,33 @@ import { fileURLToPath } from "node:url";
 import { renderToString } from "react-dom/server";
 import App from "../src/App";
 import { translations, type Language } from "../src/i18n";
+import { legalDocs } from "../src/legal";
+import { BUSINESS, PAGES, pathFor, type Page } from "../src/site";
 
-const SITE = "https://workwaytech.com";
+const SITE = BUSINESS.site;
 const OG_IMAGE = `${SITE}/logo.png`;
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(scriptDir, "../dist");
 
-const pages: { lang: Language; outDir: string; url: string }[] = [
-  { lang: "es", outDir: distDir, url: `${SITE}/` },
-  { lang: "en", outDir: path.join(distDir, "en"), url: `${SITE}/en/` },
-];
+const pages = (["es", "en"] as Language[]).flatMap((lang) =>
+  PAGES.map((page) => ({
+    lang,
+    page,
+    outDir: path.join(distDir, pathFor(lang, page)),
+    url: `${SITE}${pathFor(lang, page)}`,
+  })),
+);
 
-function headTags(lang: Language, url: string): string {
+function pageSeo(lang: Language, page: Page) {
   const seo = translations[lang].seo;
+  if (page === "home") return seo;
+  const doc = legalDocs[lang][page];
+  return { ...seo, title: `${doc.title} — WorkwayTech`, description: doc.description };
+}
+
+function headTags(lang: Language, page: Page, url: string): string {
+  const seo = pageSeo(lang, page);
   const altLocale = translations[lang === "es" ? "en" : "es"].seo.ogLocale;
 
   const jsonLd = JSON.stringify({
@@ -52,6 +67,22 @@ function headTags(lang: Language, url: string): string {
       name: "WorkwayTech",
       url: SITE,
       logo: OG_IMAGE,
+      email: BUSINESS.email,
+      telephone: BUSINESS.phoneE164,
+      founder: { "@type": "Person", name: BUSINESS.operator },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Tijuana",
+        addressRegion: "Baja California",
+        addressCountry: "MX",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: BUSINESS.email,
+        telephone: BUSINESS.phoneE164,
+        availableLanguage: ["es", "en"],
+      },
     },
   });
 
@@ -71,10 +102,10 @@ function headTags(lang: Language, url: string): string {
     `<meta name="twitter:description" content="${seo.description}" />`,
     `<meta name="twitter:image" content="${OG_IMAGE}" />`,
     `<link rel="canonical" href="${url}" />`,
-    `<link rel="alternate" hreflang="es" href="${SITE}/" />`,
-    `<link rel="alternate" hreflang="en" href="${SITE}/en/" />`,
-    `<link rel="alternate" hreflang="x-default" href="${SITE}/" />`,
-    `<script type="application/ld+json">${jsonLd}</script>`,
+    `<link rel="alternate" hreflang="es" href="${SITE}${pathFor("es", page)}" />`,
+    `<link rel="alternate" hreflang="en" href="${SITE}${pathFor("en", page)}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${SITE}${pathFor("es", page)}" />`,
+    ...(page === "home" ? [`<script type="application/ld+json">${jsonLd}</script>`] : []),
   ]
     .map((tag) => `    ${tag}`)
     .join("\n");
@@ -82,14 +113,14 @@ function headTags(lang: Language, url: string): string {
 
 const template = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
 
-for (const { lang, outDir, url } of pages) {
-  const seo = translations[lang].seo;
-  const appHtml = renderToString(<App initialLang={lang} />);
+for (const { lang, page, outDir, url } of pages) {
+  const seo = pageSeo(lang, page);
+  const appHtml = renderToString(<App initialLang={lang} initialPage={page} />);
 
   const html = template
     .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${seo.title}</title>`)
-    .replace("</head>", `${headTags(lang, url)}\n  </head>`)
+    .replace("</head>", `${headTags(lang, page, url)}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 
   fs.mkdirSync(outDir, { recursive: true });
