@@ -17,17 +17,26 @@ import {
   BarChart,
   Menu,
   X,
-  ChevronRight
+  ChevronRight,
+  Mail,
+  MessageCircle,
+  MapPin,
+  User,
+  ArrowLeft
 } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { LANGUAGES, useLanguage, type Language } from "./i18n";
+import { BUSINESS, detectPage, pathFor, whatsappLink, type Page } from "./site";
+import { legalDocs } from "./legal";
 
 function LanguageToggle({
   lang,
   label,
+  page,
 }: {
   lang: Language;
   label: string;
+  page: Page;
 }) {
   return (
     <div
@@ -35,10 +44,10 @@ function LanguageToggle({
       aria-label={label}
       className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 p-0.5"
     >
-      {LANGUAGES.map(({ code, label: codeLabel, href }) => (
+      {LANGUAGES.map(({ code, label: codeLabel }) => (
         <a
           key={code}
-          href={href}
+          href={pathFor(code, page)}
           hrefLang={code}
           aria-current={lang === code ? "true" : undefined}
           className={`px-2.5 py-1 rounded-full text-xs font-bold transition-colors ${
@@ -54,9 +63,64 @@ function LanguageToggle({
   );
 }
 
-export default function App({ initialLang }: { initialLang?: Language } = {}) {
+function LegalPage({ lang, page }: { lang: Language; page: Exclude<Page, "home"> }) {
+  const { t } = useLanguage(lang);
+  const doc = legalDocs[lang][page];
+  return (
+    <main className="pt-28 sm:pt-36 pb-24 px-4 bg-white">
+      <article className="max-w-3xl mx-auto">
+        <a href={pathFor(lang, "home")} className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900 mb-8">
+          <ArrowLeft className="w-4 h-4" /> {t.legalPage.backHome}
+        </a>
+        <h1 className="text-3xl sm:text-5xl font-display font-bold text-slate-900 mb-4">{doc.title}</h1>
+        <p className="text-sm text-slate-500 mb-10">{doc.updated}</p>
+        <p className="text-slate-700 leading-relaxed mb-10">{doc.intro}</p>
+        <div className="space-y-10">
+          {doc.sections.map((section) => (
+            <section key={section.heading}>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-4">{section.heading}</h2>
+              <div className="space-y-3">
+                {section.body.map((paragraph, i) => (
+                  <p key={i} className="text-slate-700 leading-relaxed">{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+        <div className="mt-16 p-6 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700">
+          <p className="mb-2">{t.legalPage.questions}</p>
+          <p>
+            <a href={`mailto:${BUSINESS.email}`} className="font-semibold text-slate-900 hover:text-amber-600">{BUSINESS.email}</a>
+            {" · "}
+            <a href={BUSINESS.whatsappUrl} className="font-semibold text-slate-900 hover:text-amber-600">WhatsApp {BUSINESS.phoneDisplay}</a>
+          </p>
+        </div>
+      </article>
+    </main>
+  );
+}
+
+function ContactItem({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
+  return (
+    <div className="flex items-start gap-4 p-6 rounded-2xl bg-white border border-slate-200">
+      <div className="w-12 h-12 shrink-0 rounded-xl bg-amber-100 flex items-center justify-center">{icon}</div>
+      <div className="min-w-0">
+        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">{label}</p>
+        <div className="font-semibold text-slate-900 break-words">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+export default function App({ initialLang, initialPage }: { initialLang?: Language; initialPage?: Page } = {}) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { lang, t } = useLanguage(initialLang);
+  const [page] = useState<Page>(
+    () => initialPage ?? (typeof window === "undefined" ? "home" : detectPage(window.location.pathname)),
+  );
+  // On legal pages the in-page anchors must point back to the home page.
+  const home = page === "home" ? "" : pathFor(lang, "home");
+  const waHref = whatsappLink(t.contact.whatsappMessage);
 
   const featureIcons = [
     <FileText className="w-6 h-6 text-amber-500" />,
@@ -73,19 +137,20 @@ export default function App({ initialLang }: { initialLang?: Language } = {}) {
       <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-slate-200 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-20 items-center">
-            <div className="flex items-center gap-2">
+            <a href={pathFor(lang, "home")} className="flex items-center gap-2">
               <img src="/logo.png" alt="WorkwayTech" className="h-10 w-auto" />
               <span className="text-2xl font-display font-bold tracking-tight text-slate-900">WorkwayTech</span>
-            </div>
+            </a>
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center gap-8">
-              <a href="#features" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">{t.nav.features}</a>
-              <a href="#how-it-works" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">{t.nav.howItWorks}</a>
-              <a href="#proveedores" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">{t.nav.suppliers}</a>
-              <a href="#pricing" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">{t.nav.pricing}</a>
+              <a href={`${home}#features`} className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">{t.nav.features}</a>
+              <a href={`${home}#how-it-works`} className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">{t.nav.howItWorks}</a>
+              <a href={`${home}#proveedores`} className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">{t.nav.suppliers}</a>
+              <a href={`${home}#pricing`} className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">{t.nav.pricing}</a>
+              <a href={`${home}#contacto`} className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">{t.nav.contact}</a>
               <div className="h-6 w-px bg-slate-200 mx-2" />
-              <LanguageToggle lang={lang} label={t.a11y.switchLanguage} />
+              <LanguageToggle lang={lang} label={t.a11y.switchLanguage} page={page} />
               <a href="https://app.workwaytech.com/" className="text-sm font-bold text-slate-900 hover:text-amber-600 transition-colors">{t.nav.signIn}</a>
               <a href="https://app.workwaytech.com/" className="bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-slate-800 transition-all active:scale-95 shadow-md">
                 {t.nav.signUp}
@@ -94,7 +159,7 @@ export default function App({ initialLang }: { initialLang?: Language } = {}) {
 
             {/* Mobile Menu Button */}
             <div className="md:hidden flex items-center gap-3">
-              <LanguageToggle lang={lang} label={t.a11y.switchLanguage} />
+              <LanguageToggle lang={lang} label={t.a11y.switchLanguage} page={page} />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="p-2 text-slate-900"
@@ -114,10 +179,11 @@ export default function App({ initialLang }: { initialLang?: Language } = {}) {
             animate={{ opacity: 1, y: 0 }}
             className="md:hidden bg-white border-b border-slate-200 px-4 py-8 flex flex-col gap-6 shadow-xl"
           >
-            <a href="#features" className="text-lg font-bold text-slate-900">{t.nav.features}</a>
-            <a href="#how-it-works" className="text-lg font-bold text-slate-900">{t.nav.howItWorks}</a>
-            <a href="#proveedores" className="text-lg font-bold text-slate-900">{t.nav.suppliers}</a>
-            <a href="#pricing" className="text-lg font-bold text-slate-900">{t.nav.pricing}</a>
+            <a href={`${home}#features`} className="text-lg font-bold text-slate-900">{t.nav.features}</a>
+            <a href={`${home}#how-it-works`} className="text-lg font-bold text-slate-900">{t.nav.howItWorks}</a>
+            <a href={`${home}#proveedores`} className="text-lg font-bold text-slate-900">{t.nav.suppliers}</a>
+            <a href={`${home}#pricing`} className="text-lg font-bold text-slate-900">{t.nav.pricing}</a>
+            <a href={`${home}#contacto`} className="text-lg font-bold text-slate-900">{t.nav.contact}</a>
             <a href="https://app.workwaytech.com/" className="w-full text-center bg-slate-900 text-white py-4 rounded-2xl font-bold text-lg">
               {t.nav.signUp}
             </a>
@@ -125,6 +191,10 @@ export default function App({ initialLang }: { initialLang?: Language } = {}) {
         )}
       </nav>
 
+      {page !== "home" ? (
+        <LegalPage lang={lang} page={page} />
+      ) : (
+      <>
       {/* Hero Section */}
       <section className="pt-28 sm:pt-40 pb-16 sm:pb-24 px-4 relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-30 pointer-events-none">
@@ -161,14 +231,14 @@ export default function App({ initialLang }: { initialLang?: Language } = {}) {
                 ))}
               </div>
               <div className="flex flex-col sm:flex-row gap-4">
-                <button className="w-full sm:w-auto bg-slate-900 text-white px-10 py-4 sm:py-5 rounded-full font-bold text-lg hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 flex items-center justify-center gap-3 group">
+                <a href={BUSINESS.app} className="w-full sm:w-auto bg-slate-900 text-white px-10 py-4 sm:py-5 rounded-full font-bold text-lg hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 flex items-center justify-center gap-3 group">
                   <Upload className="w-5 h-5 text-amber-500" />
                   {t.hero.uploadBtn}
                   <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
-                <button className="w-full sm:w-auto bg-white text-slate-900 border-2 border-slate-200 px-10 py-4 sm:py-5 rounded-full font-bold text-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+                </a>
+                <a href="#how-it-works" className="w-full sm:w-auto bg-white text-slate-900 border-2 border-slate-200 px-10 py-4 sm:py-5 rounded-full font-bold text-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
                   {t.hero.exampleBtn}
-                </button>
+                </a>
               </div>
               <p className="mt-6 text-sm text-slate-500 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-green-600" /> {t.hero.freeNote}
@@ -364,11 +434,15 @@ export default function App({ initialLang }: { initialLang?: Language } = {}) {
                   <li key={i} className="flex items-center gap-3 text-slate-400"><CheckCircle2 className="w-5 h-5 text-amber-500" /> {feature}</li>
                 ))}
               </ul>
-              <button className="w-full py-4 rounded-2xl bg-amber-500 text-slate-900 font-bold text-lg hover:bg-amber-600 transition-all">
+              <a href={BUSINESS.app} className="block w-full text-center py-4 rounded-2xl bg-amber-500 text-slate-900 font-bold text-lg hover:bg-amber-600 transition-all">
                 {t.pricing.gen.cta}
-              </button>
+              </a>
             </div>
           </div>
+          <p className="max-w-3xl mx-auto text-center text-sm text-slate-500 mt-10">
+            {t.pricing.note}{" "}
+            <a href={pathFor(lang, "refunds")} className="underline hover:text-slate-900">{t.footer.legal.refunds}</a>
+          </p>
         </div>
       </section>
 
@@ -387,13 +461,39 @@ export default function App({ initialLang }: { initialLang?: Language } = {}) {
               <a href="https://app.workwaytech.com/" className="w-full sm:w-auto text-center bg-amber-500 text-slate-900 px-12 py-5 rounded-full font-bold text-xl hover:bg-amber-600 transition-all shadow-lg shadow-amber-500/20">
                 {t.ctaFinal.signUp}
               </a>
-              <button className="w-full sm:w-auto bg-transparent text-white border-2 border-slate-700 px-12 py-5 rounded-full font-bold text-xl hover:bg-white/5 transition-all">
+              <a href={waHref} className="w-full sm:w-auto text-center bg-transparent text-white border-2 border-slate-700 px-12 py-5 rounded-full font-bold text-xl hover:bg-white/5 transition-all">
                 {t.ctaFinal.talk}
-              </button>
+              </a>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Contact */}
+      <section id="contacto" className="py-24 px-4 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-display font-bold text-slate-900 mb-4">{t.contact.heading}</h2>
+            <p className="text-slate-600 text-lg">{t.contact.subtitle}</p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-6">
+            <ContactItem icon={<Mail className="w-6 h-6 text-amber-600" />} label={t.contact.emailLabel}>
+              <a href={`mailto:${BUSINESS.email}`} className="hover:text-amber-600">{BUSINESS.email}</a>
+            </ContactItem>
+            <ContactItem icon={<MessageCircle className="w-6 h-6 text-amber-600" />} label={t.contact.whatsappLabel}>
+              <a href={waHref} className="hover:text-amber-600">{BUSINESS.phoneDisplay}</a>
+            </ContactItem>
+            <ContactItem icon={<User className="w-6 h-6 text-amber-600" />} label={t.contact.operatorLabel}>
+              {BUSINESS.operator}
+            </ContactItem>
+            <ContactItem icon={<MapPin className="w-6 h-6 text-amber-600" />} label={t.contact.locationLabel}>
+              {BUSINESS.city}
+            </ContactItem>
+          </div>
+        </div>
+      </section>
+      </>
+      )}
 
       {/* Footer */}
       <footer className="bg-white pt-24 pb-12 border-t border-slate-200 relative overflow-hidden">
@@ -408,39 +508,41 @@ export default function App({ initialLang }: { initialLang?: Language } = {}) {
               <p className="text-slate-500 max-w-xs mb-8 leading-relaxed">
                 {t.footer.description}
               </p>
-              <div className="flex gap-4">
-                {['Twitter', 'Instagram', 'LinkedIn'].map((social) => (
-                  <a key={social} href="#" className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 hover:bg-amber-500 hover:text-slate-900 transition-all">
-                    <span className="sr-only">{social}</span>
-                    <div className="w-5 h-5 bg-current rounded-sm opacity-20" />
-                  </a>
-                ))}
-              </div>
+              <ul className="space-y-3 text-slate-500 text-sm">
+                <li className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-amber-600" />
+                  <a href={`mailto:${BUSINESS.email}`} className="hover:text-amber-600 transition-colors">{BUSINESS.email}</a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <MessageCircle className="w-4 h-4 text-amber-600" />
+                  <a href={waHref} className="hover:text-amber-600 transition-colors">WhatsApp {BUSINESS.phoneDisplay}</a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-amber-600" />
+                  {BUSINESS.city}
+                </li>
+              </ul>
             </div>
             <div>
               <h4 className="font-bold text-slate-900 mb-8">{t.footer.toolsHeading}</h4>
               <ul className="space-y-4 text-slate-500 text-sm">
                 {t.footer.tools.map((tool, i) => (
-                  <li key={i}><a href="#" className="hover:text-amber-600 transition-colors">{tool}</a></li>
+                  <li key={i}><a href={`${home}#features`} className="hover:text-amber-600 transition-colors">{tool}</a></li>
                 ))}
               </ul>
             </div>
             <div>
               <h4 className="font-bold text-slate-900 mb-8">{t.footer.legalHeading}</h4>
               <ul className="space-y-4 text-slate-500 text-sm">
-                {t.footer.legal.map((item, i) => (
-                  <li key={i}><a href="#" className="hover:text-amber-600 transition-colors">{item}</a></li>
+                {(["terms", "privacy", "refunds"] as const).map((key) => (
+                  <li key={key}><a href={pathFor(lang, key)} className="hover:text-amber-600 transition-colors">{t.footer.legal[key]}</a></li>
                 ))}
               </ul>
             </div>
           </div>
           <div className="pt-12 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-400 text-xs">
-            <p>© {new Date().getFullYear()} WorkwayTech Technologies S.A. de C.V. {t.footer.rights}</p>
-            <div className="flex gap-8">
-              {t.footer.bottom.map((item, i) => (
-                <a key={i} href="#" className="hover:text-slate-600 transition-colors">{item}</a>
-              ))}
-            </div>
+            <p className="text-center md:text-left">© {new Date().getFullYear()} · {t.footer.operatedBy} {t.footer.rights}</p>
+            <a href={`${home}#contacto`} className="hover:text-slate-600 transition-colors">{t.footer.contactHeading}</a>
           </div>
         </div>
       </footer>

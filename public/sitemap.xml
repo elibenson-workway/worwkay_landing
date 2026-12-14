@@ -13,4 +13,40 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://workwaytech.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://workwaytech.com/" />
   </url>
+  <url>
+    <loc>https://workwaytech.com/terminos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://workwaytech.com/terminos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://workwaytech.com/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://workwaytech.com/terminos/" />
+  </url>
+  <url>
+    <loc>https://workwaytech.com/en/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://workwaytech.com/terminos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://workwaytech.com/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://workwaytech.com/terminos/" />
+  </url>
+  <url>
+    <loc>https://workwaytech.com/privacidad/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://workwaytech.com/privacidad/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://workwaytech.com/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://workwaytech.com/privacidad/" />
+  </url>
+  <url>
+    <loc>https://workwaytech.com/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://workwaytech.com/privacidad/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://workwaytech.com/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://workwaytech.com/privacidad/" />
+  </url>
+  <url>
+    <loc>https://workwaytech.com/reembolsos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://workwaytech.com/reembolsos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://workwaytech.com/en/refunds/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://workwaytech.com/reembolsos/" />
+  </url>
+  <url>
+    <loc>https://workwaytech.com/en/refunds/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://workwaytech.com/reembolsos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://workwaytech.com/en/refunds/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://workwaytech.com/reembolsos/" />
+  </url>
 </urlset>

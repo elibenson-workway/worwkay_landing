@@ -18,6 +18,7 @@ const es = {
     howItWorks: "Cómo funciona",
     suppliers: "Proveedores",
     pricing: "Precios",
+    contact: "Contacto",
     signIn: "Iniciar Sesión",
     signUp: "Registro Gratis",
   },
@@ -145,6 +146,7 @@ const es = {
       ],
       cta: "Empezar a Generar",
     },
+    note: "El precio exacto de cada documento se muestra en pesos mexicanos (MXN) antes de pagar. Sin suscripciones ni cargos recurrentes. Pagos seguros con tarjeta procesados por Stripe.",
   },
   ctaFinal: {
     titleLine1: "La obra de tus sueños,",
@@ -153,6 +155,15 @@ const es = {
       "Únete a la nueva era de la construcción digital. Más eficiente, más transparente, más WorkwayTech.",
     signUp: "Registrarme Ahora",
     talk: "Hablar con un Experto",
+  },
+  contact: {
+    heading: "Contacto",
+    subtitle: "¿Dudas sobre la plataforma, un pago o un reembolso? Escríbenos y te respondemos.",
+    emailLabel: "Correo",
+    whatsappLabel: "WhatsApp",
+    locationLabel: "Ubicación",
+    operatorLabel: "Responsable",
+    whatsappMessage: "Hola, me interesa WorkwayTech.",
   },
   footer: {
     description:
@@ -165,13 +176,18 @@ const es = {
       "Calendario de Obra",
     ],
     legalHeading: "Legal",
-    legal: ["Privacidad", "Términos de Uso", "Seguridad"],
+    legal: { terms: "Términos y Condiciones", privacy: "Aviso de Privacidad", refunds: "Reembolsos y Cancelación" },
+    contactHeading: "Contacto",
+    operatedBy: "WorkwayTech es un nombre comercial operado por Eli Benson Vasquez Hernandez (persona física).",
     rights: "Todos los derechos reservados.",
-    bottom: ["Cookies", "Sitemap", "Accesibilidad"],
   },
   a11y: {
     toggleMenu: "Abrir menú",
     switchLanguage: "Cambiar idioma",
+  },
+  legalPage: {
+    backHome: "Volver al inicio",
+    questions: "¿Tienes dudas sobre este documento? Contáctanos:",
   },
   seo: {
     title: "WorkwayTech — De plano CAD, foto o dibujo a obra ejecutada con nuestra línea de procesamiento",
@@ -190,6 +206,7 @@ const en: Translation = {
     howItWorks: "How it Works",
     suppliers: "Suppliers",
     pricing: "Pricing",
+    contact: "Contact",
     signIn: "Sign In",
     signUp: "Free Sign Up",
   },
@@ -317,6 +334,7 @@ const en: Translation = {
       ],
       cta: "Start Generating",
     },
+    note: "The exact price of each document is shown in Mexican pesos (MXN) before you pay. No subscriptions or recurring charges. Secure card payments processed by Stripe.",
   },
   ctaFinal: {
     titleLine1: "Your dream project,",
@@ -325,6 +343,15 @@ const en: Translation = {
       "Join the new era of digital construction. More efficient, more transparent, more WorkwayTech.",
     signUp: "Sign Up Now",
     talk: "Talk to an Expert",
+  },
+  contact: {
+    heading: "Contact",
+    subtitle: "Questions about the platform, a payment or a refund? Write to us and we'll get back to you.",
+    emailLabel: "Email",
+    whatsappLabel: "WhatsApp",
+    locationLabel: "Location",
+    operatorLabel: "Operated by",
+    whatsappMessage: "Hi, I'm interested in WorkwayTech.",
   },
   footer: {
     description:
@@ -337,13 +364,18 @@ const en: Translation = {
       "Construction Schedule",
     ],
     legalHeading: "Legal",
-    legal: ["Privacy", "Terms of Use", "Security"],
+    legal: { terms: "Terms of Service", privacy: "Privacy Notice", refunds: "Refunds & Cancellation" },
+    contactHeading: "Contact",
+    operatedBy: "WorkwayTech is a trade name operated by Eli Benson Vasquez Hernandez (individual / sole proprietor).",
     rights: "All rights reserved.",
-    bottom: ["Cookies", "Sitemap", "Accessibility"],
   },
   a11y: {
     toggleMenu: "Open menu",
     switchLanguage: "Change language",
+  },
+  legalPage: {
+    backHome: "Back to home",
+    questions: "Questions about this document? Contact us:",
   },
   seo: {
     title: "WorkwayTech — From CAD, photo or sketch to a built project with our processing pipeline",
