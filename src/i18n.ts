@@ -138,7 +138,7 @@ const es = {
       pricePre: "",
       priceHighlight: "$14,000",
       pricePost: " MXN",
-      unit: "Pago único por plano",
+      unit: "+ IVA · Pago único por plano",
       features: [
         "Despiece detallado",
         "Catálogo de conceptos",
@@ -147,7 +147,7 @@ const es = {
       ],
       cta: "Empezar a Generar",
     },
-    note: "El pago de $14,000 MXN por plano incluye el despiece, catálogo de conceptos, presupuesto y calendario de obra. Sin suscripciones ni cargos recurrentes. Pagos seguros con tarjeta procesados por Stripe.",
+    note: "El pago de $14,000 MXN + IVA (16%) por plano, $16,240 MXN en total, incluye el despiece, catálogo de conceptos, presupuesto y calendario de obra. Sin suscripciones ni cargos recurrentes. Pagos seguros con tarjeta procesados por Stripe.",
   },
   ctaFinal: {
     titleLine1: "La obra de tus sueños,",
@@ -327,7 +327,7 @@ const en: Translation = {
       pricePre: "",
       priceHighlight: "$14,000",
       pricePost: " MXN",
-      unit: "One-time payment per blueprint",
+      unit: "+ VAT · One-time payment per blueprint",
       features: [
         "Detailed takeoff",
         "Bill of quantities",
@@ -336,7 +336,7 @@ const en: Translation = {
       ],
       cta: "Start Generating",
     },
-    note: "The $14,000 MXN payment per blueprint includes the takeoff, bill of quantities, budget and construction schedule. No subscriptions or recurring charges. Secure card payments processed by Stripe.",
+    note: "The $14,000 MXN + VAT (16%) payment per blueprint, $16,240 MXN in total, includes the takeoff, bill of quantities, budget and construction schedule. No subscriptions or recurring charges. Secure card payments processed by Stripe.",
   },
   ctaFinal: {
     titleLine1: "Your dream project,",
