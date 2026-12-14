@@ -54,8 +54,8 @@ const es: Record<Exclude<Page, "home">, LegalDoc> = {
       {
         heading: "4. Precios y pagos",
         body: [
-          "Crear una cuenta y usar las funciones básicas no tiene costo. La generación de documentos se cobra por documento (pago por uso). No hay suscripciones ni cargos recurrentes.",
-          "El precio de cada documento se muestra en pesos mexicanos (MXN) antes de confirmar el pago, y solo se realiza el cargo si lo aceptas expresamente.",
+          "Crear una cuenta y usar las funciones básicas no tiene costo. La generación de la documentación de un plano tiene un costo de $14,000 MXN (pago único por plano) e incluye despiece, catálogo de conceptos, presupuesto y calendario de obra. No hay suscripciones ni cargos recurrentes.",
+          "El monto se muestra antes de confirmar el pago, y solo se realiza el cargo si lo aceptas expresamente.",
           "Los pagos con tarjeta se procesan de forma segura a través de Stripe. " + B.brand + " no almacena los datos completos de tu tarjeta.",
           `Si necesitas un comprobante de pago o factura, escríbenos a ${B.email} indicando la fecha y el monto del cargo.`,
         ],
@@ -248,8 +248,8 @@ const en: Record<Exclude<Page, "home">, LegalDoc> = {
       {
         heading: "4. Pricing and payments",
         body: [
-          "Creating an account and using the basic features is free. Document generation is charged per document (pay-per-use). There are no subscriptions or recurring charges.",
-          "The price of each document is shown in Mexican pesos (MXN) before you confirm payment, and you are only charged if you expressly accept it.",
+          "Creating an account and using the basic features is free. Generating the documentation for a blueprint costs $14,000 MXN (one-time payment per blueprint) and includes the takeoff, bill of quantities, budget and construction schedule. There are no subscriptions or recurring charges.",
+          "The amount is shown before you confirm payment, and you are only charged if you expressly accept it.",
           `Card payments are processed securely by Stripe. ${B.brand} does not store your full card details.`,
           `If you need a receipt or invoice, email ${B.email} with the date and amount of the charge.`,
         ],

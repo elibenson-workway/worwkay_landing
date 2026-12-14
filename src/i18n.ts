@@ -28,12 +28,12 @@ const es = {
     titleHighlight: "obra ejecutada",
     titlePost: " en un clic.",
     subtitle:
-      "Sube tus planos CAD, o simplemente una foto o dibujo a mano con una descripción, y deja que nuestra línea de procesamiento genere el despiece, catálogo de conceptos, presupuesto y calendario. Conecta con proveedores y paga a contratistas por avance real.",
+      "Sube tus planos CAD, o simplemente una foto o dibujo a mano con una descripción, y deja que nuestra línea de procesamiento genere el despiece, catálogo de conceptos, presupuesto y calendario. Conecta con proveedores de materiales para tu obra.",
     uploadBtn: "Subir mi Plano",
     formatsLabel: "Aceptamos:",
     formats: ["Cualquier CAD de construcción (DWG, DXF, PDF…)", "Fotos con descripción", "Dibujos a mano"],
     exampleBtn: "Ver Ejemplo",
-    freeNote: "Registro gratuito. Paga solo por documento generado.",
+    freeNote: "Registro gratuito. Paga solo cuando generes la documentación de tu plano.",
     card: {
       title: "Presupuesto Generado",
       project: "Proyecto: Residencia Arcos",
@@ -73,12 +73,12 @@ const es = {
       {
         title: "Red de Contratistas",
         description:
-          "Accede a profesionales verificados para ejecutar cada fase y gestiona sus pagos por avance.",
+          "Accede a profesionales verificados para ejecutar cada fase de tu obra.",
       },
       {
-        title: "Evidencias y Pagos",
+        title: "Evidencias de Avance",
         description:
-          "Adjunta fotos y documentos del desarrollo. Paga solo cuando el avance incremental sea validado.",
+          "Adjunta fotos y documentos del desarrollo para llevar el registro de cada fase de tu obra.",
       },
     ],
   },
@@ -107,14 +107,14 @@ const es = {
       },
       {
         step: "04",
-        title: "Pago por Avance",
-        text: "Valida el progreso con evidencias fotográficas y libera pagos incrementales de forma segura.",
+        title: "Seguimiento de Avance",
+        text: "Registra el progreso con evidencias fotográficas y mantén el control de cada fase.",
       },
     ],
     evidence: {
       title: "Evidencia de Avance",
       phase: "Fase: Cimentación - 100%",
-      release: "Liberar Pago: $12,400.00",
+      release: "Validar Avance",
     },
   },
   pricing: {
@@ -128,16 +128,17 @@ const es = {
         "Acceso a la red de contratistas",
         "Visualización de planos",
         "Gestión de evidencias",
-        "Pagos por avance",
+        "Seguimiento de avance de obra",
       ],
       cta: "Crear Cuenta Gratis",
     },
     gen: {
       badge: "Pay-per-use",
       name: "Generación",
-      pricePre: "Costo ",
-      priceHighlight: "Variable",
-      pricePost: "",
+      pricePre: "",
+      priceHighlight: "$14,000",
+      pricePost: " MXN",
+      unit: "Pago único por plano",
       features: [
         "Despiece detallado",
         "Catálogo de conceptos",
@@ -146,7 +147,7 @@ const es = {
       ],
       cta: "Empezar a Generar",
     },
-    note: "El precio exacto de cada documento se muestra en pesos mexicanos (MXN) antes de pagar. Sin suscripciones ni cargos recurrentes. Pagos seguros con tarjeta procesados por Stripe.",
+    note: "El pago de $14,000 MXN por plano incluye el despiece, catálogo de conceptos, presupuesto y calendario de obra. Sin suscripciones ni cargos recurrentes. Pagos seguros con tarjeta procesados por Stripe.",
   },
   ctaFinal: {
     titleLine1: "La obra de tus sueños,",
@@ -192,7 +193,7 @@ const es = {
   seo: {
     title: "WorkwayTech — De plano CAD, foto o dibujo a obra ejecutada con nuestra línea de procesamiento",
     description:
-      "Convierte tus planos CAD, fotos o dibujos a mano en despieces, presupuestos y calendarios de obra con nuestra línea de procesamiento. Conecta con proveedores y paga a contratistas por avance real.",
+      "Convierte tus planos CAD, fotos o dibujos a mano en despieces, presupuestos y calendarios de obra con nuestra línea de procesamiento. Conecta con proveedores de materiales.",
     ogLocale: "es_MX",
     ogImageAlt: "WorkwayTech — plataforma de construcción con línea de procesamiento",
   },
@@ -216,12 +217,12 @@ const en: Translation = {
     titleHighlight: "executed project",
     titlePost: " in one click.",
     subtitle:
-      "Upload your CAD blueprints, or just a photo or hand-drawn sketch with a description, and let our processing pipeline generate the material takeoff, bill of quantities, budget and schedule. Connect with suppliers and pay contractors for real progress.",
+      "Upload your CAD blueprints, or just a photo or hand-drawn sketch with a description, and let our processing pipeline generate the material takeoff, bill of quantities, budget and schedule. Connect with material suppliers for your project.",
     uploadBtn: "Upload my Blueprint",
     formatsLabel: "We accept:",
     formats: ["Any construction CAD (DWG, DXF, PDF…)", "Photos with a description", "Hand-drawn sketches"],
     exampleBtn: "See Example",
-    freeNote: "Free sign up. Pay only per generated document.",
+    freeNote: "Free sign up. Pay only when you generate your blueprint documentation.",
     card: {
       title: "Budget Generated",
       project: "Project: Arcos Residence",
@@ -261,12 +262,12 @@ const en: Translation = {
       {
         title: "Contractor Network",
         description:
-          "Access verified professionals to execute each phase and manage their progress-based payments.",
+          "Access verified professionals to execute each phase of your project.",
       },
       {
-        title: "Evidence & Payments",
+        title: "Progress Evidence",
         description:
-          "Attach photos and documents of the work. Pay only when incremental progress is validated.",
+          "Attach photos and documents of the work to keep a record of every phase of your project.",
       },
     ],
   },
@@ -295,14 +296,14 @@ const en: Translation = {
       },
       {
         step: "04",
-        title: "Pay by Progress",
-        text: "Validate progress with photographic evidence and release incremental payments securely.",
+        title: "Progress Tracking",
+        text: "Record progress with photographic evidence and stay in control of every phase.",
       },
     ],
     evidence: {
       title: "Progress Evidence",
       phase: "Phase: Foundation - 100%",
-      release: "Release Payment: $12,400.00",
+      release: "Validate Progress",
     },
   },
   pricing: {
@@ -316,7 +317,7 @@ const en: Translation = {
         "Access to the contractor network",
         "Blueprint visualization",
         "Evidence management",
-        "Progress-based payments",
+        "Construction progress tracking",
       ],
       cta: "Create Free Account",
     },
@@ -324,8 +325,9 @@ const en: Translation = {
       badge: "Pay-per-use",
       name: "Generation",
       pricePre: "",
-      priceHighlight: "Variable",
-      pricePost: " Cost",
+      priceHighlight: "$14,000",
+      pricePost: " MXN",
+      unit: "One-time payment per blueprint",
       features: [
         "Detailed takeoff",
         "Bill of quantities",
@@ -334,7 +336,7 @@ const en: Translation = {
       ],
       cta: "Start Generating",
     },
-    note: "The exact price of each document is shown in Mexican pesos (MXN) before you pay. No subscriptions or recurring charges. Secure card payments processed by Stripe.",
+    note: "The $14,000 MXN payment per blueprint includes the takeoff, bill of quantities, budget and construction schedule. No subscriptions or recurring charges. Secure card payments processed by Stripe.",
   },
   ctaFinal: {
     titleLine1: "Your dream project,",
@@ -380,7 +382,7 @@ const en: Translation = {
   seo: {
     title: "WorkwayTech — From CAD, photo or sketch to a built project with our processing pipeline",
     description:
-      "Turn your CAD blueprints, photos or hand-drawn sketches into takeoffs, budgets and construction schedules with our processing pipeline. Connect with suppliers and pay contractors for real progress.",
+      "Turn your CAD blueprints, photos or hand-drawn sketches into takeoffs, budgets and construction schedules with our processing pipeline. Connect with material suppliers.",
     ogLocale: "en_US",
     ogImageAlt: "WorkwayTech — construction platform with a processing pipeline",
   },

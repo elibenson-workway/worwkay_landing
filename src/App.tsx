@@ -236,7 +236,7 @@ export default function App({ initialLang, initialPage }: { initialLang?: Langua
                   {t.hero.uploadBtn}
                   <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </a>
-                <a href="#how-it-works" className="w-full sm:w-auto bg-white text-slate-900 border-2 border-slate-200 px-10 py-4 sm:py-5 rounded-full font-bold text-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+                <a href={BUSINESS.app} className="w-full sm:w-auto bg-white text-slate-900 border-2 border-slate-200 px-10 py-4 sm:py-5 rounded-full font-bold text-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
                   {t.hero.exampleBtn}
                 </a>
               </div>
@@ -428,7 +428,8 @@ export default function App({ initialLang, initialPage }: { initialLang?: Langua
                 {t.pricing.gen.badge}
               </div>
               <h3 className="text-2xl font-bold mb-2">{t.pricing.gen.name}</h3>
-              <div className="text-5xl font-display font-black mb-6">{t.pricing.gen.pricePre}<span className="text-amber-500">{t.pricing.gen.priceHighlight}</span>{t.pricing.gen.pricePost}</div>
+              <div className="text-5xl font-display font-black mb-2">{t.pricing.gen.pricePre}<span className="text-amber-500">{t.pricing.gen.priceHighlight}</span><span className="text-2xl">{t.pricing.gen.pricePost}</span></div>
+              <p className="text-slate-400 text-sm mb-6">{t.pricing.gen.unit}</p>
               <ul className="space-y-4 mb-10">
                 {t.pricing.gen.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-3 text-slate-400"><CheckCircle2 className="w-5 h-5 text-amber-500" /> {feature}</li>
