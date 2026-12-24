@@ -5,7 +5,7 @@
 
 import { useState } from "react";
 import type { Translation } from "./i18n";
-import { BUSINESS, PRICING, formatMoney } from "./site";
+import { BUSINESS, PRICE, formatMoney } from "./site";
 
 const LIMITS = {
   dailyCost: { min: 500, max: 15000, step: 100 },
@@ -124,15 +124,14 @@ export default function CostCalculator({ t }: { t: Translation["calculator"] }) 
   const [plans, setPlans] = useState(2);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
-  const price = PRICING.total;
   const manualCost = Math.round(dailyCost * days);
-  const saving = manualCost - price;
+  const saving = manualCost - PRICE;
   const plansPerYear = plans * 12;
   const yearlySaving = saving * plansPerYear;
   // Rounded up so that taking longer than the figure shown always costs more than the plan.
-  const breakEvenDays = Math.ceil((price / dailyCost) * 10) / 10;
+  const breakEvenDays = Math.ceil((PRICE / dailyCost) * 10) / 10;
   const yearlyDays = Math.round(days * plansPerYear * 10) / 10;
-  const barMax = Math.max(manualCost, price);
+  const barMax = Math.max(manualCost, PRICE);
 
   const outcome = saving > 0 ? "saves" : saving < 0 ? "costs" : "even";
   const verdict = t.verdict[outcome];
@@ -145,7 +144,7 @@ export default function CostCalculator({ t }: { t: Translation["calculator"] }) 
       `${t.dailyCost.label}: ${formatMoney(dailyCost)}`,
       `${t.days.label}: ${t.daysValue(days)}`,
       `${t.manualBar}: ${formatMoney(manualCost)}`,
-      `${t.workwayBar}: ${formatMoney(price)} (${t.copySummary.taxIncluded})`,
+      `${t.workwayBar}: ${formatMoney(PRICE)} (${t.copySummary.taxIncluded})`,
       `${t.stats.saving}: ${formatMoney(saving)}`,
       `${t.stats.yearly}: ${formatMoney(yearlySaving)} · ${t.stats.yearlyNote(plans, plansPerYear)}`,
       t.copySummary.reviewNote,
@@ -169,8 +168,8 @@ export default function CostCalculator({ t }: { t: Translation["calculator"] }) 
           </h2>
           <p className="text-slate-300 text-lg leading-relaxed mb-6">{t.subtitle}</p>
           <p className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 px-5 py-3 rounded-2xl border border-dashed border-amber-500/60 bg-amber-500/10">
-            <span className="text-xl font-display font-bold">{t.price.main(formatMoney(PRICING.base))}</span>
-            <span className="text-sm text-slate-300">{t.price.detail(formatMoney(price))}</span>
+            <span className="text-xl font-display font-bold">{t.price.main(formatMoney(PRICE))}</span>
+            <span className="text-sm text-slate-300">{t.price.detail}</span>
           </p>
         </div>
 
@@ -247,11 +246,11 @@ export default function CostCalculator({ t }: { t: Translation["calculator"] }) 
 
             <div className="space-y-5 mb-6">
               <CostBar label={t.manualBar} value={manualCost} max={barMax} className="bg-slate-400" />
-              <CostBar label={t.workwayBar} value={price} max={barMax} className="bg-amber-500" />
+              <CostBar label={t.workwayBar} value={PRICE} max={barMax} className="bg-amber-500" />
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4 mb-6">
-              <Stat label={t.stats.saving} value={formatMoney(saving)} note={t.stats.savingNote(formatMoney(price))} tone={savingTone} />
+              <Stat label={t.stats.saving} value={formatMoney(saving)} note={t.stats.savingNote(formatMoney(PRICE))} tone={savingTone} />
               <Stat label={t.stats.breakEven} value={t.daysValue(breakEvenDays)} note={t.stats.breakEvenNote} />
               <Stat label={t.stats.yearly} value={formatMoney(yearlySaving)} note={t.stats.yearlyNote(plans, plansPerYear)} tone={savingTone} />
               <Stat label={t.stats.yearlyDays} value={t.daysValue(yearlyDays)} note={t.stats.yearlyDaysNote} />
@@ -283,7 +282,7 @@ export default function CostCalculator({ t }: { t: Translation["calculator"] }) 
         </div>
 
         <p className="max-w-3xl text-sm text-slate-400 leading-relaxed">
-          {t.disclaimer(formatMoney(PRICING.base), formatMoney(price))}
+          {t.disclaimer(formatMoney(PRICE))}
         </p>
       </div>
     </section>

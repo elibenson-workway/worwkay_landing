@@ -18,6 +18,8 @@ export type LegalDoc = {
 const B = BUSINESS;
 const UPDATED_ES = "Última actualización: 14 de diciembre de 2026";
 const UPDATED_EN = "Last updated: December 14, 2026";
+const TERMS_UPDATED_ES = "Última actualización: 23 de diciembre de 2026";
+const TERMS_UPDATED_EN = "Last updated: December 23, 2026";
 
 const operatorEs = `${B.brand} es un nombre comercial operado por ${B.operator}, persona física con residencia en ${B.city}`;
 const operatorEn = `${B.brand} is a trade name operated by ${B.operator}, an individual (sole proprietor) based in ${B.city}`;
@@ -28,7 +30,7 @@ const es: Record<Exclude<Page, "home">, LegalDoc> = {
   terms: {
     title: "Términos y Condiciones",
     description: `Términos y condiciones de uso de ${B.brand}: servicio, precios, pagos, entrega digital y responsabilidades.`,
-    updated: UPDATED_ES,
+    updated: TERMS_UPDATED_ES,
     intro: `Estos Términos y Condiciones regulan el uso del sitio ${B.site} y de la plataforma ${B.app} (en conjunto, el "Servicio"). ${operatorEs} (en adelante, "${B.brand}", "nosotros"). Al crear una cuenta o realizar un pago aceptas estos términos.`,
     sections: [
       {
@@ -54,7 +56,7 @@ const es: Record<Exclude<Page, "home">, LegalDoc> = {
       {
         heading: "4. Precios y pagos",
         body: [
-          "Crear una cuenta y usar las funciones básicas no tiene costo. La generación de la documentación de un plano tiene un costo de $14,000 MXN más IVA (16%), es decir $16,240 MXN en total (pago único por plano), e incluye despiece, catálogo de conceptos, presupuesto y calendario de obra. No hay suscripciones ni cargos recurrentes.",
+          "Crear una cuenta y usar las funciones básicas no tiene costo. La generación de la documentación de un plano tiene un costo de $14,000 MXN con IVA (16%) incluido (pago único por plano), e incluye despiece, catálogo de conceptos, presupuesto y calendario de obra. No hay suscripciones ni cargos recurrentes.",
           "El monto se muestra antes de confirmar el pago, y solo se realiza el cargo si lo aceptas expresamente.",
           "Los pagos con tarjeta se procesan de forma segura a través de Stripe. " + B.brand + " no almacena los datos completos de tu tarjeta.",
           `Si necesitas un comprobante de pago o factura, escríbenos a ${B.email} indicando la fecha y el monto del cargo.`,
@@ -225,7 +227,7 @@ const en: Record<Exclude<Page, "home">, LegalDoc> = {
   terms: {
     title: "Terms of Service",
     description: `Terms of service for ${B.brand}: service, pricing, payments, digital delivery and responsibilities.`,
-    updated: UPDATED_EN,
+    updated: TERMS_UPDATED_EN,
     intro: `These Terms of Service govern the use of the website ${B.site} and the platform ${B.app} (together, the "Service"). ${operatorEn} ("${B.brand}", "we"). By creating an account or making a payment you accept these terms.`,
     sections: [
       {
@@ -248,7 +250,7 @@ const en: Record<Exclude<Page, "home">, LegalDoc> = {
       {
         heading: "4. Pricing and payments",
         body: [
-          "Creating an account and using the basic features is free. Generating the documentation for a blueprint costs $14,000 MXN plus 16% VAT, i.e. $16,240 MXN in total (one-time payment per blueprint), and includes the takeoff, bill of quantities, budget and construction schedule. There are no subscriptions or recurring charges.",
+          "Creating an account and using the basic features is free. Generating the documentation for a blueprint costs $14,000 MXN with 16% VAT included (one-time payment per blueprint), and includes the takeoff, bill of quantities, budget and construction schedule. There are no subscriptions or recurring charges.",
           "The amount is shown before you confirm payment, and you are only charged if you expressly accept it.",
           `Card payments are processed securely by Stripe. ${B.brand} does not store your full card details.`,
           `If you need a receipt or invoice, email ${B.email} with the date and amount of the charge.`,
