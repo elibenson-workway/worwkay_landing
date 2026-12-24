@@ -33,7 +33,7 @@ const es = {
     formatsLabel: "Aceptamos:",
     formats: ["Cualquier CAD de construcción (DWG, DXF, PDF…)", "Fotos con descripción", "Dibujos a mano"],
     exampleBtn: "Ver Ejemplo",
-    freeNote: "Registro gratuito. Paga solo cuando generes la documentación de tu plano.",
+    freeSignUp: "Registro gratis",
     card: {
       title: "Presupuesto Generado",
       project: "Proyecto: Residencia Arcos",
@@ -138,7 +138,7 @@ const es = {
       pricePre: "",
       priceHighlight: "$14,000",
       pricePost: " MXN",
-      unit: "+ IVA · Pago único por plano",
+      unit: "IVA incluido · Pago único por plano",
       features: [
         "Despiece detallado",
         "Catálogo de conceptos",
@@ -147,7 +147,7 @@ const es = {
       ],
       cta: "Empezar a Generar",
     },
-    note: "El pago de $14,000 MXN + IVA (16%) por plano, $16,240 MXN en total, incluye el despiece, catálogo de conceptos, presupuesto y calendario de obra. Sin suscripciones ni cargos recurrentes. Pagos seguros con tarjeta procesados por Stripe.",
+    note: "El pago de $14,000 MXN por plano, con IVA incluido, cubre el despiece, catálogo de conceptos, presupuesto y calendario de obra. Sin suscripciones ni cargos recurrentes. Pagos seguros con tarjeta procesados por Stripe.",
   },
   calculator: {
     titlePre: "¿Cuánto cuesta ",
@@ -156,8 +156,8 @@ const es = {
     subtitle:
       "Compara el costo de armar a mano el despiece, el catálogo de conceptos, el presupuesto y el calendario contra generar ese paquete con WorkwayTech. Mete tus números y haz la cuenta en segundos.",
     price: {
-      main: (base: string) => `${base} MXN + IVA`,
-      detail: (total: string) => `por plano · ${total} MXN en total · pago único, sin suscripción`,
+      main: (price: string) => `${price} MXN`,
+      detail: "por plano · IVA incluido · pago único, sin suscripción",
     },
     inputsHeading: "Tus números",
     inputsSubtitle: "Usa el costo real de tu equipo. Si no lo sabes exacto, empieza con un ejemplo y ajústalo.",
@@ -233,8 +233,8 @@ const es = {
         text: "Tu equipo revisa y ajusta el resultado. La cuenta de arriba no incluye ese tiempo de revisión: réstalo de tu ahorro.",
       },
     ],
-    disclaimer: (base: string, total: string) =>
-      `Precio: ${base} MXN + IVA por plano (${total} MXN en total), pago único. Los costos diarios de ejemplo son solo un punto de partida para hacer la cuenta; usa los de tu equipo. El resultado es una estimación, no una garantía de ahorro.`,
+    disclaimer: (price: string) =>
+      `Precio: ${price} MXN por plano, IVA incluido, pago único. Los costos diarios de ejemplo son solo un punto de partida para hacer la cuenta; usa los de tu equipo. El resultado es una estimación, no una garantía de ahorro.`,
   },
   ctaFinal: {
     titleLine1: "La obra de tus sueños,",
@@ -309,7 +309,7 @@ const en: Translation = {
     formatsLabel: "We accept:",
     formats: ["Any construction CAD (DWG, DXF, PDF…)", "Photos with a description", "Hand-drawn sketches"],
     exampleBtn: "See Example",
-    freeNote: "Free sign up. Pay only when you generate your blueprint documentation.",
+    freeSignUp: "Free sign up",
     card: {
       title: "Budget Generated",
       project: "Project: Arcos Residence",
@@ -414,7 +414,7 @@ const en: Translation = {
       pricePre: "",
       priceHighlight: "$14,000",
       pricePost: " MXN",
-      unit: "+ VAT · One-time payment per blueprint",
+      unit: "VAT included · One-time payment per blueprint",
       features: [
         "Detailed takeoff",
         "Bill of quantities",
@@ -423,7 +423,7 @@ const en: Translation = {
       ],
       cta: "Start Generating",
     },
-    note: "The $14,000 MXN + VAT (16%) payment per blueprint, $16,240 MXN in total, includes the takeoff, bill of quantities, budget and construction schedule. No subscriptions or recurring charges. Secure card payments processed by Stripe.",
+    note: "The $14,000 MXN payment per blueprint, VAT included, covers the takeoff, bill of quantities, budget and construction schedule. No subscriptions or recurring charges. Secure card payments processed by Stripe.",
   },
   calculator: {
     titlePre: "What does ",
@@ -432,8 +432,8 @@ const en: Translation = {
     subtitle:
       "Compare the cost of putting together the takeoff, bill of quantities, budget and schedule by hand with generating that package in WorkwayTech. Enter your numbers and get the answer in seconds.",
     price: {
-      main: (base) => `${base} MXN + VAT`,
-      detail: (total) => `per blueprint · ${total} MXN in total · one-time payment, no subscription`,
+      main: (price) => `${price} MXN`,
+      detail: "per blueprint · VAT included · one-time payment, no subscription",
     },
     inputsHeading: "Your numbers",
     inputsSubtitle: "Use your team's real cost. If you don't know it exactly, start with an example and adjust it.",
@@ -509,8 +509,8 @@ const en: Translation = {
         text: "Your team reviews and adjusts the result. The figures above do not include that review time: subtract it from your savings.",
       },
     ],
-    disclaimer: (base, total) =>
-      `Price: ${base} MXN + VAT per blueprint (${total} MXN in total), one-time payment. The example daily costs are only a starting point; use your own team's. The result is an estimate, not a guarantee of savings.`,
+    disclaimer: (price) =>
+      `Price: ${price} MXN per blueprint, VAT included, one-time payment. The example daily costs are only a starting point; use your own team's. The result is an estimate, not a guarantee of savings.`,
   },
   ctaFinal: {
     titleLine1: "Your dream project,",

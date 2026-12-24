@@ -241,9 +241,9 @@ export default function App({ initialLang, initialPage }: { initialLang?: Langua
                   {t.hero.exampleBtn}
                 </a>
               </div>
-              <p className="mt-6 text-sm text-slate-500 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-green-600" /> {t.hero.freeNote}
-              </p>
+              <a href={BUSINESS.app} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 underline underline-offset-4 hover:text-amber-600 transition-colors">
+                <CheckCircle2 className="w-4 h-4 text-green-600" /> {t.hero.freeSignUp}
+              </a>
             </motion.div>
 
             <motion.div

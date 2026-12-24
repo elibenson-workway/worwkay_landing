@@ -18,14 +18,8 @@ export const BUSINESS = {
   app: "https://app.workwaytech.com/",
 };
 
-const BASE_PRICE = 14000;
-const VAT_RATE = 0.16;
-
-/** Price per blueprint, in MXN. The same figures are written out in i18n.ts and legal.ts. */
-export const PRICING = {
-  base: BASE_PRICE,
-  total: Math.round(BASE_PRICE * (1 + VAT_RATE)),
-};
+/** Price per blueprint in MXN, VAT included. The same figure is written out in i18n.ts and legal.ts. */
+export const PRICE = 14000;
 
 export function formatMoney(amount: number): string {
   // Fixed locale: the prerendered HTML and the browser must produce the same text.
