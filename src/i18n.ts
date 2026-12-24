@@ -33,7 +33,7 @@ const es = {
     formatsLabel: "Aceptamos:",
     formats: ["Cualquier CAD de construcción (DWG, DXF, PDF…)", "Fotos con descripción", "Dibujos a mano"],
     exampleBtn: "Ver Ejemplo",
-    freeNote: "Registro gratuito. Paga solo cuando generes la documentación de tu plano.",
+    freeSignUp: "Registro gratis",
     card: {
       title: "Presupuesto Generado",
       project: "Proyecto: Residencia Arcos",
@@ -309,7 +309,7 @@ const en: Translation = {
     formatsLabel: "We accept:",
     formats: ["Any construction CAD (DWG, DXF, PDF…)", "Photos with a description", "Hand-drawn sketches"],
     exampleBtn: "See Example",
-    freeNote: "Free sign up. Pay only when you generate your blueprint documentation.",
+    freeSignUp: "Free sign up",
     card: {
       title: "Budget Generated",
       project: "Project: Arcos Residence",
