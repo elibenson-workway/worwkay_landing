@@ -149,6 +149,93 @@ const es = {
     },
     note: "El pago de $14,000 MXN + IVA (16%) por plano, $16,240 MXN en total, incluye el despiece, catálogo de conceptos, presupuesto y calendario de obra. Sin suscripciones ni cargos recurrentes. Pagos seguros con tarjeta procesados por Stripe.",
   },
+  calculator: {
+    titlePre: "¿Cuánto cuesta ",
+    titleHighlight: "esperar",
+    titlePost: " el despiece?",
+    subtitle:
+      "Compara el costo de armar a mano el despiece, el catálogo de conceptos, el presupuesto y el calendario contra generar ese paquete con WorkwayTech. Mete tus números y haz la cuenta en segundos.",
+    price: {
+      main: (base: string) => `${base} MXN + IVA`,
+      detail: (total: string) => `por plano · ${total} MXN en total · pago único, sin suscripción`,
+    },
+    inputsHeading: "Tus números",
+    inputsSubtitle: "Usa el costo real de tu equipo. Si no lo sabes exacto, empieza con un ejemplo y ajústalo.",
+    dailyCost: {
+      label: "Costo diario de quien lo hace",
+      help: "Sueldo y cargas de la persona o equipo que arma el paquete, por día de trabajo.",
+    },
+    perDay: (amount: string) => `${amount} / día`,
+    days: {
+      label: "Días que tarda el paquete completo",
+      help: "No solo el despiece: despiece + catálogo + presupuesto + calendario, hasta dejarlo listo para revisar.",
+      unit: "días",
+    },
+    daysValue: (days: number) => `${days.toLocaleString("en-US")} ${days === 1 ? "día" : "días"}`,
+    plans: {
+      label: "Planos que procesas al mes",
+      help: "Para ver el efecto en un año. Con un solo plano también funciona.",
+      unit: "/ mes",
+    },
+    resultHeading: "La cuenta",
+    resultSubtitle: "Costo de hacerlo a mano = costo diario × días que tarda.",
+    verdict: {
+      saves: {
+        title: "Esperar ya cuesta más que el plano",
+        text: (manual: string, diff: string) =>
+          `Con tus números, armar el paquete a mano cuesta ${manual} por plano: ${diff} más que generarlo con WorkwayTech.`,
+      },
+      even: {
+        title: "Cuesta lo mismo",
+        text: (manual: string, _diff: string) =>
+          `Con tus números, armar el paquete a mano cuesta ${manual} por plano, igual que generarlo con WorkwayTech.`,
+      },
+      costs: {
+        title: "A mano te sale más barato",
+        text: (manual: string, diff: string) =>
+          `Con tus números, armar el paquete a mano cuesta ${manual} por plano: ${diff} menos que generarlo con WorkwayTech. Lo que ganarías es tiempo.`,
+      },
+    },
+    manualBar: "Hacerlo a mano, por plano",
+    workwayBar: "WorkwayTech, por plano",
+    stats: {
+      saving: "Ahorro por plano",
+      savingNote: (total: string) => `Contra los ${total} MXN por plano, IVA incluido.`,
+      breakEven: "Punto de equilibrio",
+      breakEvenNote: "Si tu equipo tarda más que esto, ya pagaste más que el plano.",
+      yearly: "Ahorro en un año",
+      yearlyNote: (monthly: number, yearly: number) =>
+        `Con ${monthly} ${monthly === 1 ? "plano" : "planos"} al mes (${yearly} al año).`,
+      yearlyDays: "Días en armar paquetes al año",
+      yearlyDaysNote: "Días de trabajo de tu equipo que hoy se van en armarlos a mano.",
+    },
+    cta: "Probar con un plano",
+    copy: { idle: "Copiar esta cuenta", copied: "Cuenta copiada", failed: "No se pudo copiar" },
+    copySummary: {
+      title: "¿Cuánto cuesta esperar el despiece? (montos en MXN)",
+      taxIncluded: "IVA incluido",
+      reviewNote: "No incluye el tiempo de revisar el resultado.",
+    },
+    steps: [
+      {
+        label: "Subes el plano",
+        title: "CAD, foto o dibujo a mano",
+        text: "No necesitas un PDF perfecto: también puedes subir una foto o un dibujo a mano con su descripción.",
+      },
+      {
+        label: "Se genera el paquete",
+        title: "Despiece, catálogo, presupuesto y calendario",
+        text: "WorkwayTech genera el paquete completo a partir del plano, en lugar de armarlo concepto por concepto.",
+      },
+      {
+        label: "Tu equipo revisa",
+        title: "Control sin trabajo repetitivo",
+        text: "Tu equipo revisa y ajusta el resultado. La cuenta de arriba no incluye ese tiempo de revisión: réstalo de tu ahorro.",
+      },
+    ],
+    disclaimer: (base: string, total: string) =>
+      `Precio: ${base} MXN + IVA por plano (${total} MXN en total), pago único. Los costos diarios de ejemplo son solo un punto de partida para hacer la cuenta; usa los de tu equipo. El resultado es una estimación, no una garantía de ahorro.`,
+  },
   ctaFinal: {
     titleLine1: "La obra de tus sueños,",
     titleLine2: "bajo control.",
@@ -337,6 +424,93 @@ const en: Translation = {
       cta: "Start Generating",
     },
     note: "The $14,000 MXN + VAT (16%) payment per blueprint, $16,240 MXN in total, includes the takeoff, bill of quantities, budget and construction schedule. No subscriptions or recurring charges. Secure card payments processed by Stripe.",
+  },
+  calculator: {
+    titlePre: "What does ",
+    titleHighlight: "waiting",
+    titlePost: " for the takeoff cost?",
+    subtitle:
+      "Compare the cost of putting together the takeoff, bill of quantities, budget and schedule by hand with generating that package in WorkwayTech. Enter your numbers and get the answer in seconds.",
+    price: {
+      main: (base) => `${base} MXN + VAT`,
+      detail: (total) => `per blueprint · ${total} MXN in total · one-time payment, no subscription`,
+    },
+    inputsHeading: "Your numbers",
+    inputsSubtitle: "Use your team's real cost. If you don't know it exactly, start with an example and adjust it.",
+    dailyCost: {
+      label: "Daily cost of whoever does it",
+      help: "Salary and payroll costs, in MXN, of the person or team preparing the package, per working day.",
+    },
+    perDay: (amount) => `${amount} / day`,
+    days: {
+      label: "Days the full package takes",
+      help: "Not just the takeoff: takeoff + bill of quantities + budget + schedule, until it is ready to review.",
+      unit: "days",
+    },
+    daysValue: (days) => `${days.toLocaleString("en-US")} ${days === 1 ? "day" : "days"}`,
+    plans: {
+      label: "Blueprints you process per month",
+      help: "To see the effect over a year. It works with a single blueprint too.",
+      unit: "/ month",
+    },
+    resultHeading: "The result",
+    resultSubtitle: "Cost of doing it by hand = daily cost × days it takes.",
+    verdict: {
+      saves: {
+        title: "Waiting already costs more than the blueprint fee",
+        text: (manual, diff) =>
+          `With your numbers, preparing the package by hand costs ${manual} per blueprint: ${diff} more than generating it with WorkwayTech.`,
+      },
+      even: {
+        title: "It costs the same",
+        text: (manual) =>
+          `With your numbers, preparing the package by hand costs ${manual} per blueprint, the same as generating it with WorkwayTech.`,
+      },
+      costs: {
+        title: "Doing it by hand is cheaper for you",
+        text: (manual, diff) =>
+          `With your numbers, preparing the package by hand costs ${manual} per blueprint: ${diff} less than generating it with WorkwayTech. What you would gain is time.`,
+      },
+    },
+    manualBar: "By hand, per blueprint",
+    workwayBar: "WorkwayTech, per blueprint",
+    stats: {
+      saving: "Savings per blueprint",
+      savingNote: (total) => `Against ${total} MXN per blueprint, VAT included.`,
+      breakEven: "Break-even point",
+      breakEvenNote: "If your team takes longer than this, you have already paid more than the blueprint fee.",
+      yearly: "Savings in a year",
+      yearlyNote: (monthly, yearly) =>
+        `With ${monthly} ${monthly === 1 ? "blueprint" : "blueprints"} per month (${yearly} per year).`,
+      yearlyDays: "Days spent on packages per year",
+      yearlyDaysNote: "Working days your team now spends preparing them by hand.",
+    },
+    cta: "Try it with a blueprint",
+    copy: { idle: "Copy this result", copied: "Result copied", failed: "Could not copy" },
+    copySummary: {
+      title: "What does waiting for the takeoff cost? (amounts in MXN)",
+      taxIncluded: "VAT included",
+      reviewNote: "Does not include the time spent reviewing the result.",
+    },
+    steps: [
+      {
+        label: "You upload the blueprint",
+        title: "CAD, photo or hand-drawn sketch",
+        text: "You don't need a perfect PDF: you can also upload a photo or a hand-drawn sketch with a description.",
+      },
+      {
+        label: "The package is generated",
+        title: "Takeoff, bill of quantities, budget and schedule",
+        text: "WorkwayTech generates the full package from the blueprint, instead of you building it item by item.",
+      },
+      {
+        label: "Your team reviews",
+        title: "Control without repetitive work",
+        text: "Your team reviews and adjusts the result. The figures above do not include that review time: subtract it from your savings.",
+      },
+    ],
+    disclaimer: (base, total) =>
+      `Price: ${base} MXN + VAT per blueprint (${total} MXN in total), one-time payment. The example daily costs are only a starting point; use your own team's. The result is an estimate, not a guarantee of savings.`,
   },
   ctaFinal: {
     titleLine1: "Your dream project,",

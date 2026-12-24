@@ -28,6 +28,7 @@ import { useState, type ReactNode } from "react";
 import { LANGUAGES, useLanguage, type Language } from "./i18n";
 import { BUSINESS, detectPage, pathFor, whatsappLink, type Page } from "./site";
 import { legalDocs } from "./legal";
+import CostCalculator from "./CostCalculator";
 
 function LanguageToggle({
   lang,
@@ -151,8 +152,8 @@ export default function App({ initialLang, initialPage }: { initialLang?: Langua
               <a href={`${home}#contacto`} className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">{t.nav.contact}</a>
               <div className="h-6 w-px bg-slate-200 mx-2" />
               <LanguageToggle lang={lang} label={t.a11y.switchLanguage} page={page} />
-              <a href="https://app.workwaytech.com/" className="text-sm font-bold text-slate-900 hover:text-amber-600 transition-colors">{t.nav.signIn}</a>
-              <a href="https://app.workwaytech.com/" className="bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-slate-800 transition-all active:scale-95 shadow-md">
+              <a href={BUSINESS.app} className="text-sm font-bold text-slate-900 hover:text-amber-600 transition-colors">{t.nav.signIn}</a>
+              <a href={BUSINESS.app} className="bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-slate-800 transition-all active:scale-95 shadow-md">
                 {t.nav.signUp}
               </a>
             </div>
@@ -184,7 +185,7 @@ export default function App({ initialLang, initialPage }: { initialLang?: Langua
             <a href={`${home}#proveedores`} className="text-lg font-bold text-slate-900">{t.nav.suppliers}</a>
             <a href={`${home}#pricing`} className="text-lg font-bold text-slate-900">{t.nav.pricing}</a>
             <a href={`${home}#contacto`} className="text-lg font-bold text-slate-900">{t.nav.contact}</a>
-            <a href="https://app.workwaytech.com/" className="w-full text-center bg-slate-900 text-white py-4 rounded-2xl font-bold text-lg">
+            <a href={BUSINESS.app} className="w-full text-center bg-slate-900 text-white py-4 rounded-2xl font-bold text-lg">
               {t.nav.signUp}
             </a>
           </motion.div>
@@ -263,9 +264,9 @@ export default function App({ initialLang, initialPage }: { initialLang?: Langua
                         <p className="text-xs text-slate-500">{t.hero.card.project}</p>
                       </div>
                     </div>
-                    <button className="bg-green-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-green-700 transition-colors">
+                    <a href={BUSINESS.app} className="bg-green-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-green-700 transition-colors">
                       {t.hero.card.save}
-                    </button>
+                    </a>
                   </div>
 
                   <div className="space-y-4">
@@ -388,9 +389,9 @@ export default function App({ initialLang, initialPage }: { initialLang?: Langua
                         <p className="text-xs text-slate-400">{t.how.evidence.phase}</p>
                       </div>
                     </div>
-                    <button className="w-full bg-amber-500 text-slate-900 py-3 rounded-xl font-bold text-sm hover:bg-amber-600 transition-colors">
+                    <a href={BUSINESS.app} className="block text-center w-full bg-amber-500 text-slate-900 py-3 rounded-xl font-bold text-sm hover:bg-amber-600 transition-colors">
                       {t.how.evidence.release}
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -418,7 +419,7 @@ export default function App({ initialLang, initialPage }: { initialLang?: Langua
                   <li key={i} className="flex items-center gap-3 text-slate-600"><CheckCircle2 className="w-5 h-5 text-green-600" /> {feature}</li>
                 ))}
               </ul>
-              <a href="https://app.workwaytech.com/" className="block w-full text-center py-4 rounded-2xl border-2 border-slate-900 font-bold text-slate-900 hover:bg-slate-900 hover:text-white transition-all">
+              <a href={BUSINESS.app} className="block w-full text-center py-4 rounded-2xl border-2 border-slate-900 font-bold text-slate-900 hover:bg-slate-900 hover:text-white transition-all">
                 {t.pricing.free.cta}
               </a>
             </div>
@@ -447,6 +448,8 @@ export default function App({ initialLang, initialPage }: { initialLang?: Langua
         </div>
       </section>
 
+      <CostCalculator t={t.calculator} />
+
       {/* CTA Final */}
       <section className="py-24 px-4 bg-slate-50">
         <div className="max-w-5xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 rounded-[2rem] sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden shadow-2xl">
@@ -459,10 +462,10 @@ export default function App({ initialLang, initialPage }: { initialLang?: Langua
               {t.ctaFinal.subtitle}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <a href="https://app.workwaytech.com/" className="w-full sm:w-auto text-center bg-amber-500 text-slate-900 px-12 py-5 rounded-full font-bold text-xl hover:bg-amber-600 transition-all shadow-lg shadow-amber-500/20">
+              <a href={BUSINESS.app} className="w-full sm:w-auto text-center bg-amber-500 text-slate-900 px-12 py-5 rounded-full font-bold text-xl hover:bg-amber-600 transition-all shadow-lg shadow-amber-500/20">
                 {t.ctaFinal.signUp}
               </a>
-              <a href={waHref} className="w-full sm:w-auto text-center bg-transparent text-white border-2 border-slate-700 px-12 py-5 rounded-full font-bold text-xl hover:bg-white/5 transition-all">
+              <a href={BUSINESS.app} className="w-full sm:w-auto text-center bg-transparent text-white border-2 border-slate-700 px-12 py-5 rounded-full font-bold text-xl hover:bg-white/5 transition-all">
                 {t.ctaFinal.talk}
               </a>
             </div>
