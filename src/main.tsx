@@ -1,6 +1,7 @@
 import {StrictMode} from 'react';
 import {hydrateRoot} from 'react-dom/client';
 import App from './App.tsx';
+import {reportVisit} from './visit';
 import './index.css';
 
 // The page is prerendered to static HTML at build time (see scripts/prerender.tsx),
@@ -11,3 +12,5 @@ hydrateRoot(
     <App />
   </StrictMode>,
 );
+
+reportVisit();
